@@ -1,0 +1,20 @@
+{% extends "layout.html" %}       <!-- use layout template here by using the extends keyword -->
+{% block content %}
+    {% for post in posts %}
+               <article class="media content-section">
+                    <div class="media-body">
+                        <div class="article-metadata">
+                        <a class="mr-2" href="#">{{ post.author }}</a>
+                        <small class="text-muted">{{ post.date_posted }}</small>
+                        </div>
+                        <h2><a class="article-title" href="#">{{ post.title }}</a></h2>
+                        <p class="article-content">{{ post.content }}</p>
+                    </div>
+                </article>
+    {% endfor %}
+{% endblock content %}
+<!-- keep everything that is unique to this home page rest inherit from layout-->
+<!--
+we want for loop to override the content block of layout template, to do that wrap
+it in a content block 
+-->
